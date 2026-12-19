@@ -23,6 +23,22 @@ Steam판 **Persona 4 Golden** 세이브를 **한국어 PS Vita판 (`PCSH00021`)*
 
 ---
 
+## v1.1 업데이트 / What's new in v1.1
+
+v1.0의 변환 규칙(`FULL_EXCEPT_0044`)은 그대로 두고 두 기능을 추가했습니다. 둘 다 GUI 체크박스로 켜고 끌 수 있습니다(기본값 켜짐). 실행 파일은 `실행_P4G_Steam_to_KR_Vita_Converter_v1.1.bat`입니다.
+
+- **`sdslot.dat` 패치**: 대상 게임 슬롯의 LOAD 화면 정보(제목, 날짜, 장소, 난이도, 플레이 시간, 저장 시각)를 Steam `.binslot` 기준으로 바꿉니다. Steam `.binslot`의 SlotData(0x28~)가 Vita `sdslot.dat` 슬롯 레코드와 같은 형식이라 그대로 옮기고, Steam에만 있는 `LANG2` 줄만 제거합니다. `sdslot.dat`에는 체크섬이 없습니다.
+- **주인공 이름 이식**: Steam과 한국판의 이름 글자 코드가 같다는 것을 확인했습니다(같은 이름을 양쪽에 입력해 비교). 칸 길이만 다르므로(성/이름 각 Steam 0x12, 한국판 0x0A 바이트) Steam 각 칸의 앞 10바이트를 옮깁니다. 성/이름이 각 5글자를 넘으면 변환을 거부합니다.
+- KR `0x44`는 이름이 달라도 같은 값(`64 0C 00 00`)이었습니다. 이름과 무관하며, v1.1도 항상 원본을 유지합니다.
+
+실기 확인(한국판 PS Vita): 정상 LOAD, `C2-12828-1` 없음, LOAD 화면에 Steam 플레이 시간 등 표시, 게임 내 이름·소지금·인간 파라미터·날짜·레벨 일치, 재저장 후 재LOAD 정상.
+
+자세한 내용은 `P4G_Steam_to_KR_Vita_Final_Converter_v1.1_README.txt`를 참고하세요.
+
+v1.1 keeps the v1.0 conversion rule and adds two optional features: patching the target slot's `sdslot.dat` record from the Steam `.binslot` (same record layout; the Steam-only `LANG2` line is removed), and transplanting the protagonist name (character codes are identical between Steam and the Korean Vita release; only the field size differs). Both were verified on Korean PS Vita hardware, including re-saving and re-loading in game.
+
+---
+
 # 한국어
 
 ## 필수 조건
